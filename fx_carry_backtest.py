@@ -128,6 +128,12 @@ def align(spot, rates, vix, cfg: Cfg):
     lv = {f"fx:{c}": spot[c].last_valid_index() for c in spot}
     lv |= {f"rate:{c}": rates[c].last_valid_index() for c in rates}
     lv["vix"] = vix.last_valid_index()
+    first = {f"fx:{c}": spot[c].first_valid_index() for c in spot}
+    first |= {f"rate:{c}": rates[c].first_valid_index() for c in rates}
+    first["vix"] = vix.first_valid_index()
+    print("\nData coverage (first -> last observation):")
+    for k in sorted(first, key=lambda x: first[x]):
+        print(f"   {k:10s} {first[k]:%Y-%m} -> {lv[k]:%Y-%m}")
     newest = max(lv.values())
     stale = {k: v for k, v in lv.items() if v < newest - pd.DateOffset(months=3)}
     if stale:

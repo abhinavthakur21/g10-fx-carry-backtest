@@ -66,7 +66,7 @@ Portfolio weights are close to static. The portfolio is typically long NZD, AUD 
 
 Top left: cumulative net excess return, with months in which the gate was on shaded. Top right: drawdowns. Bottom left: change in Sharpe ratio relative to unfiltered carry for each gate setting. Bottom right: Sharpe ratios under time-shifted placebo gates, with the actual gate in red. The volatility target runs at higher volatility than the other two, so its terminal value is not comparable; compare Sharpe ratios.
 
-Full tables: results.txt
+Full tables: [results.txt](results.txt)
 
 ## Limitations
 

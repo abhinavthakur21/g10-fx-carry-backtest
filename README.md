@@ -1,23 +1,45 @@
-# Volatility-Filtered G10 FX Carry Strategy
+# Volatility gating of G10 FX carry
 
-A systematic G10 FX carry backtest from 2000 to present, with a long top 2 / short bottom 2 carry portfolio and a variant that reduces gross leverage by 50% when the 12-month VIX z-score exceeds +1.0.
+This repository tests whether scaling down FX carry exposure after VIX spikes improves risk-adjusted returns beyond what a trailing volatility target achieves.
 
-## Methodology
+## Method
 
-- **Universe & Sample:** `EUR`, `GBP`, `AUD`, `JPY`, `CAD`, and `CHF` vs. `USD` on a common monthly date index from `2000-01-01` to present, aligned via inner intersection after dropping missing observations.
-- **Data Sources (FRED CSV):**
-  - Spot FX: `EXUSEU`, `EXUSUK`, `EXUSAL` (USD per foreign unit) and inverted `EXJPUS`, `EXCAUS`, `EXSZUS` (`1 / s` so positive return equals foreign currency appreciation against USD), resampled to month-end (`ME`).
-  - Short Rates: 3-month interbank rates (`IR3TIB01...M156N`), converted from percent to decimal and divided by `12` for monthly carry.
-  - Volatility Regime: `VIXCLS` resampled to month-end.
-- **Signal & Portfolio Construction:** Each month ranks currencies by 1-month lagged rate differential vs. USD (`rate_diff.shift(1)`). Goes `50%` long the top 2 yielders and `50%` short the bottom 2 lowest-yielding currencies.
-- **Risk Management:** Computes the 12-month rolling z-score of lagged `VIXCLS`. When `vix_z > 1.0`, scales gross exposure down by `50%` (`0.5x` leverage) to curb drawdown risk during liquidity stress.
+Universe: EUR, GBP, AUD, NZD, JPY, CAD, CHF, NOK, SEK against USD, monthly, January 2000 onward.
 
-## Key Assumptions & Limitations
+Portfolio: each month, currencies are ranked by the lagged 3-month interbank rate differential to the US. The portfolio is long the top three and short the bottom three, equally weighted, with gross exposure of one. Monthly excess return is the spot return plus the rate differential known at the start of the month.
 
-- Uses monthly spot returns plus lagged 3M interbank rate differentials rather than explicit FX forward points or swap-implied funding.
-- Does not model transaction costs, bid-ask spreads, slippage, or financing/margin constraints.
-- Inner-join alignment across all series trims any dates where any single currency, rate, or VIX observation is unavailable.
+Gate: gross exposure is multiplied by 0.5 when the 12-month rolling z-score of month-end VIX exceeds 1.0. The gate is lagged one month.
 
-## Outputs & Usage
+Benchmarks: unfiltered carry, and carry scaled to a 5% annual volatility target using trailing 12-month realised volatility (leverage capped at 2).
 
-Install dependencies from `requirements.txt` (`numpy`, `pandas`, `matplotlib`) and run `fx_carry_backtest.py`. The script prints a summary table (`Ann. Return`, `Ann. Vol`, `Sharpe`, `Max Drawdown`, `Skewness`) comparing unfiltered vs. volatility-filtered carry and saves `carry_performance.png`.
+Costs: 3 bp per unit of one-way turnover.
+
+## Data
+
+FRED. Daily FX rates are sampled on the last trading day of each month. Monthly FX series are period averages, which overlap the VIX observation used for gating, and are therefore not used. Rates are 3-month interbank series (OECD MEI); VIX is VIXCLS.
+
+## Inference
+
+- Paired stationary bootstrap (mean block length 6 months, 5,000 draws) for the difference in Sharpe ratios.
+- Placebo test: the gate series is circularly shifted in time, preserving its frequency and clustering. The observed Sharpe ratio is compared to the resulting distribution. Shifts within 12 months of zero are excluded.
+- Sensitivity of the Sharpe difference to the z-score window (6, 12, 24, 36 months) and threshold (0.5 to 2.0).
+- Sharpe ratios by five-year sub-period.
+
+## Results
+
+Not yet computed on live data.
+
+## Limitations
+
+1. Carry is measured with interbank rate differentials rather than forward points. Deviations from covered interest parity after 2008 are not captured.
+2. The currency set is the current G10, which introduces some look-back selection.
+3. Several OECD rate series on FRED are no longer updated. The script reports this and truncates the sample, or drops the affected currencies with `--drop-stale`.
+4. Transaction costs are a constant. Margin and funding constraints are not modelled.
+5. The sample contains few independent stress episodes, so tests of regime filters have low power.
+
+## Usage
+
+    pip install -r requirements.txt
+    python fx_carry_backtest.py
+
+`--demo` runs on synthetic data to verify the code. Its output has no empirical content.

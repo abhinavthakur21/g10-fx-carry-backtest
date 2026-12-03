@@ -16,7 +16,7 @@ Usage
   python fx_carry_backtest.py                 # live FRED data (cached in ./data)
   python fx_carry_backtest.py --refresh       # re-download
   python fx_carry_backtest.py --drop-stale    # drop currencies whose rate series stopped updating
-  python fx_carry_backtest.py --demo          # SYNTHETIC data, pipeline test only (numbers meaningless)
+  python fx_carry_backtest.py --demo          # run the backtest using simulated data
 """
 from __future__ import annotations
 

@@ -62,11 +62,11 @@ Across the parameter grid the Sharpe difference ranges from -0.02 to +0.07 and i
 
 Portfolio weights are close to static. The portfolio is typically long NZD, AUD and NOK and short CHF, JPY, SEK and EUR, so the result largely reflects one persistent trade rather than a changing cross-section.
 
-![Cumulative returns, drawdowns, parameter sensitivity and placebo test](output/carry_research.png)
+![Cumulative returns, drawdowns, parameter sensitivity and placebo test](carry_research.png)
 
 Top left: cumulative net excess return, with months in which the gate was on shaded. Top right: drawdowns. Bottom left: change in Sharpe ratio relative to unfiltered carry for each gate setting. Bottom right: Sharpe ratios under time-shifted placebo gates, with the actual gate in red. The volatility target runs at higher volatility than the other two, so its terminal value is not comparable; compare Sharpe ratios.
 
-Full tables: `output/results.txt`.
+Full tables: results.txt
 
 ## Limitations
 

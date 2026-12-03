@@ -1,0 +1,74 @@
+
+=== Performance, net of 3bp/turnover, k=3 ===
+                Carry (unfiltered) VIX gate (win=12, z>1.0, x0.5) Naive vol-target (12m realised)
+Ann.Ret (arith)              1.35%                          1.26%                           1.61%
+CAGR                         1.29%                          1.22%                           1.47%
+Ann.Vol                      3.61%                          3.13%                           5.39%
+Sharpe                        0.37                           0.40                            0.30
+MaxDD                      -14.88%                        -11.20%                         -17.04%
+Calmar                        0.09                           0.11                            0.09
+Skew                         -0.60                          -0.24                           -0.67
+Worst mo                    -5.26%                         -3.32%                          -5.45%
+Turnover/yr                   0.6x                           1.5x                            1.8x
+
+=== Gate diagnostics ===
+On in 15.8% of months, 24 distinct episodes:
+   2005-11 -> 2005-11
+   2006-06 -> 2006-06
+   2006-08 -> 2006-08
+   2007-03 -> 2007-03
+   2007-07 -> 2007-09
+   2007-12 -> 2008-04
+   2008-10 -> 2008-12
+   2010-06 -> 2010-07
+   2011-08 -> 2011-10
+   2014-02 -> 2014-02
+   2014-08 -> 2014-08
+   2014-10 -> 2014-10
+   2015-01 -> 2015-02
+   2015-09 -> 2015-10
+   2018-02 -> 2018-04
+   2018-11 -> 2018-11
+   2019-01 -> 2019-01
+   2020-02 -> 2020-05
+   2021-12 -> 2021-12
+   2022-02 -> 2022-03
+   2022-05 -> 2022-05
+   2022-10 -> 2022-10
+   2024-10 -> 2024-11
+   2025-03 -> 2025-05
+
+Average |weight| by currency (is it really cross-sectional, or one static bet?):
+            CHF   NZD   AUD   NOK   JPY  SEK  EUR  CAD  GBP
+avg |w| %  16.7  15.9  12.8  11.4  10.5  9.7  9.3  7.0  6.7
+
+Net signed weight (+ = typically long, - = typically short):
+          CHF   JPY  SEK  EUR  CAD  GBP   NOK   AUD   NZD
+avg w % -16.7 -10.5 -9.7 -9.3  1.4  5.4  10.6  12.8  15.9
+
+=== Paired stationary-bootstrap tests on Sharpe difference (net) ===
+(5000 draws, mean block 6m; 95% CI; two-sided p)
+  VIX gate (win=12, z>1.0, x0.5)     - Carry (unfiltered)            : +0.03  CI[-0.09, +0.14]  p=0.73
+  Naive vol-target (12m realised)    - Carry (unfiltered)            : -0.08  CI[-0.20, +0.04]  p=0.20
+  VIX gate (win=12, z>1.0, x0.5)     - Naive vol-target (12m realised: +0.10  CI[-0.03, +0.25]  p=0.14
+
+=== Placebo: time-shifted gates (same frequency/clustering, zero information) ===
+  actual gated Sharpe (gross) 0.42 | placebo mean 0.37, 95th pct 0.45 | p(placebo >= actual) = 0.14
+  Interpretation: a low p means WHEN the gate fires matters, not just that you de-lever.
+
+=== Sensitivity: Sharpe(gated) - Sharpe(unfiltered), net. rows=window (m), cols=z threshold ===
+     0.5   1.0   1.5   2.0
+6  -0.02 -0.01  0.04  0.00
+12  0.01  0.03  0.07  0.06
+24  0.04  0.05  0.06  0.05
+36  0.05  0.05  0.05  0.06
+  81% of cells beat unfiltered; median +0.05, range [-0.02, +0.07]
+
+=== Sharpe by 5-year bucket (net) ===
+           Carry (unfiltered)  VIX gate (win=12, z>1.0, x0.5)  Naive vol-target (12m realised)
+2000-2004                1.13                            1.13                             1.04
+2005-2009                0.35                            0.56                             0.36
+2010-2014                0.41                            0.38                             0.26
+2015-2019                0.17                           -0.03                             0.11
+2020-2024                0.20                            0.18                             0.06
+2025-2029                0.51                            0.78                             0.50

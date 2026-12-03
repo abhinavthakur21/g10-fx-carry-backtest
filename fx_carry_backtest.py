@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-G10 FX carry with a VIX regime gate: does the gate actually add information?
+Does Implied Volatility Timing Improve Currency Carry?
 
-What this does differently from a naive backtest
-  1. TRUE month-end FX prices from DAILY FRED series (not monthly averages).
+Design
+  1. TRUE month-end FX prices from DAILY FRED series.
   2. 9 currencies vs USD (EUR GBP AUD NZD CAD CHF JPY NOK SEK), top-k / bottom-k carry.
   3. Strict timing: weights and gates at month t use information through month t-1 only.
-  4. Transaction costs on turnover (the gate adds turnover, so it must pay for it).
-  5. Benchmarks: unfiltered carry AND a naive trailing-vol-target (the real competitor).
+  4. Transaction costs on turnover.
+  5. Benchmarks: unfiltered carry AND a trailing-volatility-target strategy.
   6. Inference: paired stationary block bootstrap on the Sharpe difference.
-  7. Placebo: circularly-shifted gates (same frequency and clustering, no information).
-  8. Parameter sensitivity grid + sub-period breakdown + gate episode list.
+  7. Placebo: circularly shifted gate series, which preserve the gate's activation frequency and serial dependence but break its alignment with market conditions.
+  8. Sensitivity to gate parameters; sub-period and episode analysis.
 
 Usage
   python fx_carry_backtest.py                 # live FRED data (cached in ./data)

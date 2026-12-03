@@ -1,6 +1,6 @@
 # Volatility-Filtered G10 FX Carry Strategy
 
-A systematic G10 currency carry backtest comparing unfiltered cross-sectional carry (long top 2 highest-yielding G10 currencies vs. USD, short bottom 2 funding currencies) against a macro volatility regime-filtered variant.
+A systematic G10 FX carry backtest from 2000 to present, with a long top 2 / short bottom 2 carry portfolio and a variant that reduces gross leverage by 50% when the 12-month VIX z-score exceeds +1.0.
 
 ## Methodology
 

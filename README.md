@@ -24,7 +24,7 @@ FRED, downloaded December 2026.
 
 ## Assumptions
 
-- Costs are 3 bp per unit of one-way turnover. This figure is assumed, not estimated. Turnover is 0.6x (carry), 1.5x (gate) and 1.8x (vol target) of gross exposure per year, so costs are under 6 bp a year for every strategy and do not affect the conclusions.
+- Costs are 3 bp per unit of one-way turnover. Turnover is 0.6x (carry), 1.5x (gate) and 1.8x (vol target) of gross exposure per year, so costs are under 6 bp a year for every strategy and do not affect the conclusions.
 - Monthly rebalancing at month-end quotes, with no slippage, margin or funding costs.
 - Equal weights, three currencies per leg.
 - Gate parameters (12 months, z > 1.0, scale 0.5) and the vol-target settings (5%, cap 2, 12-month window) were set before the first run and not changed afterwards.

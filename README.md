@@ -2,6 +2,8 @@
 
 This repository tests whether scaling down FX carry exposure after VIX spikes improves risk-adjusted returns beyond what a trailing volatility target achieves.
 
+Main finding: the gate reduces drawdowns and negative skew, but does not significantly improve the Sharpe ratio.
+
 ## Method
 
 Universe: EUR, GBP, AUD, NZD, JPY, CAD, CHF, NOK, SEK against USD, monthly, April 2002 to January 2026 (285 months). The start is set by the Japanese 3-month interbank series, which begins in April 2002. The end is set by the EUR and GBP series, which stop in January 2026.
